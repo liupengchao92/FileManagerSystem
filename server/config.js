@@ -1,12 +1,17 @@
 const path = require('path');
 const fs = require('fs');
 
+// 获取基础目录（打包后为EXE所在目录，开发时为当前目录）
+const BASE_DIR = process.pkg 
+  ? path.dirname(process.execPath)
+  : path.resolve(__dirname, '..');
+
 // 默认配置
 const defaultConfig = {
-  ROOT_DIR: path.resolve(__dirname, '..', './file-manager-root'),
+  ROOT_DIR: path.join(BASE_DIR, 'file-manager-root'),
   PORT: 3000,
   MAX_FILE_SIZE: 2 * 1024 * 1024 * 1024,
-  TEMP_DIR: path.resolve(__dirname, '..', './temp_downloads'),
+  TEMP_DIR: path.join(BASE_DIR, 'temp_downloads'),
   LOG_LEVEL: 'info'
 };
 
@@ -38,11 +43,23 @@ function mergeConfig() {
       : defaultConfig.ROOT_DIR,
     PORT: fileConfig.port || defaultConfig.PORT,
     MAX_FILE_SIZE: defaultConfig.MAX_FILE_SIZE,
-    TEMP_DIR: defaultConfig.TEMP_DIR,
+    TEMP_DIR: fileConfig.tempDir 
+      ? path.resolve(fileConfig.tempDir) 
+      : defaultConfig.TEMP_DIR,
     LOG_LEVEL: fileConfig.logLevel || defaultConfig.LOG_LEVEL
   };
 }
 
 const config = mergeConfig();
+
+// 确保TEMP_DIR目录存在
+if (!fs.existsSync(config.TEMP_DIR)) {
+  try {
+    fs.mkdirSync(config.TEMP_DIR, { recursive: true });
+    console.log(`创建临时目录: ${config.TEMP_DIR}`);
+  } catch (error) {
+    console.warn(`创建临时目录失败: ${error.message}`);
+  }
+}
 
 module.exports = config;

@@ -14,6 +14,7 @@
 {
   "port": 3000,
   "rootDir": "C:\\FileManagerRoot",
+  "tempDir": "C:\\FileManagerRoot\\temp_downloads",
   "logLevel": "info"
 }
 ```
@@ -21,6 +22,7 @@
 **配置说明：**
 - `port`: 服务监听端口，默认3000
 - `rootDir`: 文件管理根目录路径
+- `tempDir`: 临时文件目录路径，用于批量下载时的ZIP压缩文件，默认为EXE同目录下的temp_downloads
 - `logLevel`: 日志级别（debug/info/warn/error）
 
 ### 2. 启动服务
