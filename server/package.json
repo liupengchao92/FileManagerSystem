@@ -2,10 +2,11 @@
   "name": "file-manager-server",
   "version": "1.0.0",
   "private": true,
+  "bin": "app.js",
   "scripts": {
     "dev": "node app.js",
     "start": "node app.js",
-    "build": "pkg . --targets node18-win-x64 --output dist/FileManagerServer.exe"
+    "build": "pkg . --targets node16-win-x64 --output dist/FileManagerServer.exe"
   },
   "dependencies": {
     "archiver": "^7.0.1",
@@ -17,7 +18,7 @@
   "pkg": {
     "scripts": ["app.js"],
     "assets": [],
-    "targets": ["node18-win-x64"],
+    "targets": ["node16-win-x64"],
     "outputPath": "dist"
   }
 }
