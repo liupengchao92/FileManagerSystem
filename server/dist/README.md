@@ -133,7 +133,16 @@ A: 首次运行时，Windows防火墙可能会提示是否允许访问。请点�
    npm run build
    ```
 
-5. 打包完成后，在server/dist目录中会生成：
+5. 复制客户端静态文件到dist目录：
+   ```bash
+   # Windows
+   xcopy /E /I client-dist dist\client-dist
+   
+   # Linux/Mac
+   cp -r client-dist dist/client-dist
+   ```
+
+6. 打包完成后，在server/dist目录中会生成：
    - `FileManagerServer.exe` - 服务端程序
    - `client-dist/` - 客户端静态文件
    - `config.json` - 配置文件
