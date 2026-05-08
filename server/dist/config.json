@@ -1,6 +1,7 @@
 {
   "port": 3000,
-  "rootDir": "E:\\OpenCodeProject\\FileManagerSystem\\file-manager-root",
-  "tempDir": "E:\\OpenCodeProject\\FileManagerSystem\\temp_downloads",
+  "rootDir": "C:\\FileManagerRoot",
+  "tempDir": "C:\\FileManagerRoot\\temp_downloads",
+  "clientDistDir": "client-dist",
   "logLevel": "info"
 }

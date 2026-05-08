@@ -12,6 +12,7 @@ const defaultConfig = {
   PORT: 3000,
   MAX_FILE_SIZE: 2 * 1024 * 1024 * 1024,
   TEMP_DIR: path.join(BASE_DIR, 'temp_downloads'),
+  CLIENT_DIST_DIR: path.join(BASE_DIR, 'client-dist'),
   LOG_LEVEL: 'info'
 };
 
@@ -46,6 +47,9 @@ function mergeConfig() {
     TEMP_DIR: fileConfig.tempDir 
       ? path.resolve(fileConfig.tempDir) 
       : defaultConfig.TEMP_DIR,
+    CLIENT_DIST_DIR: fileConfig.clientDistDir 
+      ? path.resolve(fileConfig.clientDistDir) 
+      : defaultConfig.CLIENT_DIST_DIR,
     LOG_LEVEL: fileConfig.logLevel || defaultConfig.LOG_LEVEL
   };
 }

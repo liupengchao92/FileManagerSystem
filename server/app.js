@@ -19,10 +19,20 @@ app.use(cors({
 app.options('*', cors());
 app.use(express.json());
 
+// 静态文件服务
+app.use(express.static(config.CLIENT_DIST_DIR));
+
 app.use('/api/files', filesRouter);
 app.use('/api/upload', uploadRouter);
 app.use('/api', operationsRouter);
 app.use('/api/download', downloadRouter);
+
+// SPA路由处理：所有非API请求返回index.html
+app.get('*', (req, res) => {
+  if (!req.path.startsWith('/api')) {
+    res.sendFile(path.join(config.CLIENT_DIST_DIR, 'index.html'));
+  }
+});
 
 app.use((err, req, res, next) => {
   errorHandler(err, req, res, next);
@@ -48,6 +58,7 @@ function showStartupInfo() {
   console.log(`配置信息:`);
   console.log(`  端口: ${config.PORT}`);
   console.log(`  根目录: ${config.ROOT_DIR}`);
+  console.log(`  客户端目录: ${config.CLIENT_DIST_DIR}`);
   console.log(`  日志级别: ${config.LOG_LEVEL}`);
   console.log('='.repeat(50));
 }
