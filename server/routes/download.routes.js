@@ -57,7 +57,12 @@ router.post('/', validatePath, async (req, res, next) => {
 
     res.setHeader('Content-Type', 'application/octet-stream');
     res.setHeader('Content-Length', stat.size);
-    res.setHeader('Content-Disposition', `attachment; filename="${path.basename(sourcePath)}"`);
+    
+    const basename = path.basename(sourcePath);
+    const asciiFallback = basename.replace(/[^\x20-\x7E]/g, '_');
+    const encodedName = encodeURIComponent(basename);
+    res.setHeader('Content-Disposition', `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodedName}`);
+    
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('X-Accel-Buffering', 'no');
 
@@ -88,7 +93,12 @@ router.get('/file', validatePath, async (req, res, next) => {
 
     res.setHeader('Content-Type', 'application/octet-stream');
     res.setHeader('Content-Length', stat.size);
-    res.setHeader('Content-Disposition', `attachment; filename="${path.basename(sourcePath)}"`);
+    
+    const basename = path.basename(sourcePath);
+    const asciiFallback = basename.replace(/[^\x20-\x7E]/g, '_');
+    const encodedName = encodeURIComponent(basename);
+    res.setHeader('Content-Disposition', `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodedName}`);
+    
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('X-Accel-Buffering', 'no');
 

@@ -1,9 +1,18 @@
 <script setup>
+import { ref } from 'vue'
 import { Folder, Document, Download, Edit, Delete } from '@element-plus/icons-vue'
 import { formatSize, formatTime } from '../utils/format'
 
 const props = defineProps({ files: Array, loading: Boolean })
 const emit = defineEmits(['navigate', 'delete', 'rename', 'download', 'selection-change'])
+
+const tableRef = ref(null)
+
+function clearSelection() {
+  tableRef.value?.clearSelection()
+}
+
+defineExpose({ clearSelection })
 
 function rowClick(row) {
   if (row.type === 'dir') emit('navigate', row.name)
@@ -28,6 +37,7 @@ function handleSelectionChange(selection) {
 
 <template>
   <el-table
+    ref="tableRef"
     :data="files"
     v-loading="loading"
     stripe

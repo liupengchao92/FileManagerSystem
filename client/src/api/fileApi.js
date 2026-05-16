@@ -81,6 +81,15 @@ export async function batchDownload(paths) {
     throw new Error(errBody?.error || errBody?.message || `服务器错误 (${resp.status})`)
   }
 
-  const blob = await resp.blob()
+  const { downloadId } = await resp.json()
+
+  const fileResp = await fetch(`/api/download/batch/${encodeURIComponent(downloadId)}`)
+
+  if (!fileResp.ok) {
+    const errBody = await fileResp.json().catch(() => null)
+    throw new Error(errBody?.error || errBody?.message || `服务器错误 (${fileResp.status})`)
+  }
+
+  const blob = await fileResp.blob()
   triggerDownload(blob, 'download.zip')
 }

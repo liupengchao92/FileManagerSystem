@@ -15,6 +15,7 @@ const files = ref([])
 const loading = ref(false)
 const selectedFiles = ref([])
 
+const fileTable = ref(null)
 const uploadDialog = ref(null)
 const confirmDialog = ref(null)
 const renameDialog = ref(null)
@@ -107,6 +108,7 @@ function handleBatchDownload() {
 function handleDownloaded() {
   ElMessage.success('下载完成')
   selectedFiles.value = []
+  fileTable.value?.clearSelection()
 }
 
 function handleSelectionChange(selection) {
@@ -140,6 +142,7 @@ onMounted(loadFiles)
     <Breadcrumb :currentPath="currentPath" @navigate="navigate" />
 
     <FileTable
+      ref="fileTable"
       :files="files"
       :loading="loading"
       @navigate="navigateInto"
